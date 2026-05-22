@@ -1,0 +1,55 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --forest: #0B3D2E;
+  --dark-green: #14532D;
+  --accent: #4CAF50;
+  --accent-light: #81C784;
+  --accent-pale: #E8F5E9;
+  --bg: #FFFFFF;
+  --bg2: #F7FAF8;
+  --text: #1A1A1A;
+  --text2: #4A5568;
+  --text3: #718096;
+  --border: rgba(11,61,46,0.12);
+  --shadow: 0 4px 24px rgba(11,61,46,0.08);
+  --shadow-lg: 0 12px 48px rgba(11,61,46,0.14);
+  --radius: 14px;
+  --radius-lg: 22px;
+  --nav-h: 70px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dark {
+  --bg: #0a1f17;
+  --bg2: #0e2a1f;
+  --text: #F0FDF4;
+  --text2: #A7F3D0;
+  --text3: #6EE7B7;
+  --border: rgba(76,175,80,0.18);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+  --accent-pale: #052e16;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+@keyframes ripple { 0%{transform:scale(0.8);opacity:1;} 100%{transform:scale(2.2);opacity:0;} }
+@keyframes wave { 0%,100%{transform:scaleY(0.4);} 50%{transform:scaleY(1);} }
+@keyframes slideIn { from{transform:translateX(100%);opacity:0;} to{transform:translateX(0);opacity:1;} }
+@keyframes gestureFloat { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-12px) rotate(2deg);} }
+@keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,0.4);} 50%{box-shadow:0 0 0 12px rgba(76,175,80,0);} }
+.animate-fadeUp { animation: fadeUp 0.7s ease both; }
+.animate-delay-1 { animation-delay: 0.1s; }
+.animate-delay-2 { animation-delay: 0.2s; }
+.animate-delay-3 { animation-delay: 0.3s; }
+.animate-delay-4 { animation-delay: 0.4s; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
